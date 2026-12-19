@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!--__________ RimDark Graphics __________-->
+
+	<!-- Only loaded with the RimDark framework (loadFolders.xml, IfModActive="Phonicmas.RimDark.FrameworkCore").
+	     Mechs that have RimDark sprites switch from their pre-painted vanilla sprite to the greyscale one plus its three-channel
+	     mask (red = primary, green = secondary, blue = tertiary), which the framework paints.
+	     Don't set a maskPath: without one the game loads the mask from the sprite's own _northm/_eastm/_southm/_westm files.
+	     With one it loads <maskPath>_north etc. with no "m", which here would be the sprite itself.
+	     For each new mech: give its PawnKindDef its own lifeStages with the vanilla sprite and no maskPath, add a texPath
+	     replace here, and set colorMaskAmount 3 on its race's CompProperties_MultiColorPawn. -->
+
+	<!-- Thallax Ordinator -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/PawnKindDef[defName="KCC_Thallax_Ordinator"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+		<value>
+			<texPath>Things/Pawn/Mechanoid/KCC/RimDark/ThallaxOrdinator/KCC_ThallaxOrdinator</texPath>
+		</value>
+	</Operation>
+
+	<!-- Thallax Lancer -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/PawnKindDef[defName="KCC_Thallax_Lancer"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+		<value>
+			<texPath>Things/Pawn/Mechanoid/KCC/RimDark/ThallaxLancer/KCC_ThallaxLancer</texPath>
+		</value>
+	</Operation>
+
+	<!-- Thallax Fusileer -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/PawnKindDef[defName="KCC_Thallax_Fusileer"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+		<value>
+			<texPath>Things/Pawn/Mechanoid/KCC/RimDark/ThallaxFusileer/KCC_ThallaxFusileer</texPath>
+		</value>
+	</Operation>
+
+	<!-- Thallax Devastator -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/PawnKindDef[defName="KCC_Thallax_Devastator"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+		<value>
+			<texPath>Things/Pawn/Mechanoid/KCC/RimDark/ThallaxDevastator/KCC_ThallaxDevastator</texPath>
+		</value>
+	</Operation>
+
+	<!-- Ursarax -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/PawnKindDef[defName="KCC_Ursarax"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+		<value>
+			<texPath>Things/Pawn/Mechanoid/KCC/RimDark/Ursarax/KCC_Ursarax</texPath>
+		</value>
+	</Operation>
+
+	<!-- Castellax Bellator -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/PawnKindDef[defName="KCC_Castellax_Bellator"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+		<value>
+			<texPath>Things/Pawn/Mechanoid/KCC/RimDark/CastellaxBellatorBolter/KCC_CastellaxBellatorBolter</texPath>
+		</value>
+	</Operation>
+
+	<!-- Castellax Venator -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/PawnKindDef[defName="KCC_Castellax_Venator"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+		<value>
+			<texPath>Things/Pawn/Mechanoid/KCC/RimDark/CastellaxVenator/KCC_CastellaxVenator</texPath>
+		</value>
+	</Operation>
+
+	<!-- Castellax Devastator -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/PawnKindDef[defName="KCC_Castellax_Devastator"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+		<value>
+			<texPath>Things/Pawn/Mechanoid/KCC/RimDark/CastellaxBellatorFlamer/KCC_CastellaxBellatorFlamer</texPath>
+		</value>
+	</Operation>
+
+	<!-- Domitar -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/PawnKindDef[defName="KCC_Domitar"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+		<value>
+			<texPath>Things/Pawn/Mechanoid/KCC/RimDark/Domitar/KCC_Domitar</texPath>
+		</value>
+	</Operation>
+
+	<!-- Thanatar Cavas -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/PawnKindDef[defName="KCC_Thanatar_Cavas"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+		<value>
+			<texPath>Things/Pawn/Mechanoid/KCC/RimDark/ThanatarCavas/KCC_ThanatarCavas</texPath>
+		</value>
+	</Operation>
+
+	<!-- Thanatar Calix -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/PawnKindDef[defName="KCC_Thanatar_Calix"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+		<value>
+			<texPath>Things/Pawn/Mechanoid/KCC/RimDark/ThanatarCalix/KCC_ThanatarCalix</texPath>
+		</value>
+	</Operation>
+
+</Patch>

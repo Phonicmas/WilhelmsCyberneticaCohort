@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<ThingDef Name="KCC_CastellaxGunBase" ParentName="BaseGun" Abstract="True">
+		<tradeability>None</tradeability>
+		<destroyOnDrop>true</destroyOnDrop>
+		<relicChance>0</relicChance>
+		<techLevel>Spacer</techLevel>
+		<statBases>
+			<Mass>25</Mass>
+		</statBases>
+	</ThingDef>
+
+
+	<!--__________ Wrist Bolter (Castellax Bellator and Venator) __________-->
+
+	<ThingDef ParentName="KCC_CastellaxGunBase">
+		<defName>KCC_Gun_WristBolter</defName>
+		<label>wrist bolter</label>
+		<description>A rapid-firing bolter built into the forearm beside a heavy machine gripper, whose crushing jaws deal with anything that gets too close.</description>
+		<graphicData>
+			<texPath>Things/Item/Equipment/WeaponRanged/KCC/KCC_ShockCharger</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.45</drawSize>
+		</graphicData>
+		<uiIconScale>0.9</uiIconScale>
+		<statBases>
+			<MarketValue>1200</MarketValue>
+			<AccuracyTouch>0.60</AccuracyTouch>
+			<AccuracyShort>0.70</AccuracyShort>
+			<AccuracyMedium>0.65</AccuracyMedium>
+			<AccuracyLong>0.55</AccuracyLong>
+			<RangedWeapon_Cooldown>2.08</RangedWeapon_Cooldown>
+		</statBases>
+		<weaponTags>
+			<li>KCC_WristBolter</li>
+		</weaponTags>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>KCC_Bullet_WristBolter</defaultProjectile>
+				<warmupTime>0.92</warmupTime>
+				<range>25.9</range>
+				<burstShotCount>4</burstShotCount>
+				<ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+				<soundCast>Shot_Shotgun</soundCast>
+				<soundCastTail>GunTail_Medium</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+			</li>
+		</verbs>
+		<tools>
+			<li>
+				<label>machine gripper</label>
+				<capacities>
+					<li>Blunt</li>
+					<li>Poke</li>
+				</capacities>
+				<power>22</power>
+				<armorPenetration>0.33</armorPenetration>
+				<cooldownTime>2.5</cooldownTime>
+			</li>
+		</tools>
+		<modExtensions>
+		  <li Class="VEF.Things.ThingDefExtension" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+            <weaponCarryDrawOffsets>
+              <south>
+                <angleOffset>-20</angleOffset>
+                <drawOffset>(-0.3, 0, -0.2)</drawOffset>
+              </south>
+              <east>
+			    <angleOffset>-20</angleOffset>
+                <drawOffset>(0, 0, -0.2)</drawOffset>
+              </east>
+              <west>
+			    <angleOffset>20</angleOffset>
+                <drawOffset>(0, 0, -0.2)</drawOffset>
+              </west>
+            </weaponCarryDrawOffsets>
+          </li>
+        </modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>KCC_Bullet_WristBolter</defName>
+		<label>bolt round</label>
+		<graphicData>
+			<!-- Vanilla stand-in; Common/Mods/RimDark swaps in the framework's projectile art when it is loaded -->
+			<texPath>Things/Projectile/Bullet_Small</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>18</damageAmountBase>
+			<armorPenetrationBase>0.25</armorPenetrationBase>
+			<stoppingPower>1.5</stoppingPower>
+			<speed>70</speed>
+		</projectile>
+	</ThingDef>
+
+	<!--__________ Power Blade (Castellax Devastator) __________-->
+
+	<ThingDef ParentName="KCC_CastellaxGunBase">
+		<defName>KCC_Gun_PowerBlade</defName>
+		<label>power blade</label>
+		<description>A handheld combi-weapon pairing a flamer that spews burning promethium in a short-ranged cone with a spinning circular saw for anything that gets too close.</description>
+		<graphicData>
+			<texPath>Things/Item/Equipment/WeaponRanged/KCC/KCC_PowerBlade</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.6</drawSize>
+		</graphicData>
+		<uiIconScale>0.9</uiIconScale>
+		<statBases>
+			<MarketValue>1200</MarketValue>
+			<AccuracyTouch>0.40</AccuracyTouch>
+			<AccuracyShort>0.48</AccuracyShort>
+			<AccuracyMedium>0.35</AccuracyMedium>
+			<AccuracyLong>0.26</AccuracyLong>
+			<RangedWeapon_Cooldown>3.5</RangedWeapon_Cooldown>
+		</statBases>
+		<weaponTags>
+			<li>KCC_PowerBlade</li>
+		</weaponTags>
+		<verbs>
+			<li>
+				<verbClass>Verb_SpewFire</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<warmupTime>0.5</warmupTime>
+				<range>11.9</range>
+				<ticksBetweenBurstShots>4</ticksBetweenBurstShots>
+				<burstShotCount>14</burstShotCount>
+				<soundCast>Shot_MiniFlameblaster</soundCast>
+				<muzzleFlashScale>9</muzzleFlashScale>
+			</li>
+		</verbs>
+		<tools>
+			<li>
+				<label>circular saw</label>
+				<capacities>
+					<li>Cut</li>
+					<li>Stab</li>
+				</capacities>
+				<power>27</power>
+				<armorPenetration>0.45</armorPenetration>
+				<cooldownTime>1.75</cooldownTime>
+			</li>
+		</tools>
+        <modExtensions>
+          <li Class="VEF.Things.ThingDefExtension" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+            <weaponCarryDrawOffsets>
+              <south>
+                <angleOffset>-20</angleOffset>
+                <drawOffset>(-0.3, 0, -0.2)</drawOffset>
+              </south>
+              <east>
+                <angleOffset>-20</angleOffset>
+                <drawOffset>(0, 0, -0.2)</drawOffset>
+              </east>
+              <west>
+                <angleOffset>20</angleOffset>
+                <drawOffset>(0, 0, -0.2)</drawOffset>
+              </west>
+            </weaponCarryDrawOffsets>
+          </li>
+        </modExtensions>
+	</ThingDef>
+
+</Defs>

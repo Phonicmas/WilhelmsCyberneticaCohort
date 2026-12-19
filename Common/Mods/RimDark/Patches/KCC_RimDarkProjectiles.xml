@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!--__________ RimDark Projectiles __________-->
+
+	<!-- Only loaded with the RimDark framework (loadFolders.xml). Swaps the vanilla stand-in bullets for the framework's
+	     projectile art. The textures stay in the framework. -->
+
+	<!-- Wrist bolter (Castellax Bellator and Venator) -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="KCC_Bullet_WristBolter"]/graphicData</xpath>
+		<value>
+			<graphicData>
+				<texPath>Things/Projectiles/BEWH_BolterRound</texPath>
+				<graphicClass>Graphic_Single</graphicClass>
+			</graphicData>
+		</value>
+	</Operation>
+
+	<!-- Heavy bolt mauler (Thanatar guns, Castellax Bellator shoulder weapon) -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="KCC_Bullet_HeavyBoltMauler"]/graphicData</xpath>
+		<value>
+			<graphicData>
+				<texPath>Things/Projectiles/BEWH_BolterRound</texPath>
+				<graphicClass>Graphic_Single</graphicClass>
+				<drawSize>1.4</drawSize>
+			</graphicData>
+		</value>
+	</Operation>
+
+	<!-- Rocket launcher hood (Domitar) -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="KCC_Bullet_RocketLauncherHood"]/graphicData</xpath>
+		<value>
+			<graphicData>
+				<texPath>Things/Projectiles/BEWH_HERocket</texPath>
+				<graphicClass>Graphic_Single</graphicClass>
+				<drawSize>1.5</drawSize>
+			</graphicData>
+		</value>
+	</Operation>
+
+	<!-- Heavy lascannon (Thanatar Calix) -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="KCC_Bullet_HeavyLascannon"]/graphicData</xpath>
+		<value>
+			<graphicData>
+				<texPath>Things/Projectiles/BEWH_LascannonShot</texPath>
+				<graphicClass>Graphic_Single</graphicClass>
+				<shaderType>TransparentPostLight</shaderType>
+				<drawSize>1.6</drawSize>
+			</graphicData>
+		</value>
+	</Operation>
+
+	<!-- Darkfire lance (Castellax Venator): the lascannon beam tinted from red to a dark violet -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="KCC_Bullet_DarkfireLance"]/graphicData</xpath>
+		<value>
+			<graphicData>
+				<texPath>Things/Projectiles/BEWH_LascannonShot</texPath>
+				<graphicClass>Graphic_Single</graphicClass>
+				<shaderType>TransparentPostLight</shaderType>
+				<color>(0.65, 0.4, 1)</color>
+				<drawSize>1.6</drawSize>
+			</graphicData>
+		</value>
+	</Operation>
+
+</Patch>

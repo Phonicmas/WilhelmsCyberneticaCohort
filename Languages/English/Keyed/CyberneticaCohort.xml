@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<!-- Shoulder turrets -->
+	<KCC_ShoulderTurret_FireAtWill>shoulder weapon: fire at will</KCC_ShoulderTurret_FireAtWill>
+	<KCC_ShoulderTurret_FireAtWillDesc>When on, the shoulder weapon picks its own targets. When off, it only fires at a target you set.</KCC_ShoulderTurret_FireAtWillDesc>
+	<KCC_ShoulderTurret_SetTarget>aim shoulder weapon</KCC_ShoulderTurret_SetTarget>
+	<KCC_ShoulderTurret_SetTargetDesc>Pick a target for the shoulder weapon. It fires at that target whenever it's in range, even with fire at will off, until the target is gone or you cancel.</KCC_ShoulderTurret_SetTargetDesc>
+	<KCC_ShoulderTurret_ClearTarget>cancel shoulder target</KCC_ShoulderTurret_ClearTarget>
+	<KCC_ShoulderTurret_ClearTargetDesc>Stop aiming the shoulder weapon at its set target.</KCC_ShoulderTurret_ClearTargetDesc>
+
+</LanguageData>

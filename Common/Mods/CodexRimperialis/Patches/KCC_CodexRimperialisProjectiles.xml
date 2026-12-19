@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!--__________ Codex Rimperialis Projectiles __________-->
+
+	<!-- Only loaded with Codex Rimperialis - Grimworld (loadFolders.xml, IfModActive="Phonicmas.CodexRimperialis.Grimworld").
+	     The plasma weapons then fire that mod's plasma projectile art instead of the vanilla stand-ins.
+	     The textures stay in Codex Rimperialis; nothing is copied into this mod. -->
+
+	<!-- Phased plasma fusil (Thallax Fusileer) -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="KCC_Bullet_PhasedPlasmaFusil"]/graphicData</xpath>
+		<value>
+			<graphicData>
+				<texPath>Things/Projectiles/Custodes/Plasma_Projectile</texPath>
+				<graphicClass>Graphic_Single</graphicClass>
+				<shaderType>TransparentPostLight</shaderType>
+				<drawSize>1.25</drawSize>
+			</graphicData>
+		</value>
+	</Operation>
+
+	<!-- Plasma bombard (Thanatar Cavas shoulder weapon) -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="KCC_Bullet_PlasmaBombard"]/graphicData</xpath>
+		<value>
+			<graphicData>
+				<texPath>Things/Projectiles/Custodes/Plasma_Projectile</texPath>
+				<graphicClass>Graphic_Single</graphicClass>
+				<shaderType>TransparentPostLight</shaderType>
+				<drawSize>2</drawSize>
+			</graphicData>
+		</value>
+	</Operation>
+
+</Patch>

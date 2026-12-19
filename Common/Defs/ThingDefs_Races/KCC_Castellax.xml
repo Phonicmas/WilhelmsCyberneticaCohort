@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- Sprites: each pawnkind draws its pre-painted sprite from Textures/Things/Pawn/Mechanoid/KCC/Vanilla, with no mask.
+	     With the RimDark framework, Common/Mods/RimDark/Patches/KCC_RimDarkGraphics.xml swaps in the greyscale sprite
+	     from KCC/RimDark, whose _northm etc. files are the three-channel colour mask.
+	     Body colouring (Core40k.CompProperties_MultiColorPawn) sits on each mech rather than the abstract base, so
+	     colorMaskAmount can follow each mech's sprite: 3 for the RimDark sprites. MayRequire keeps the RimDark framework
+	     optional. Start colours: the red, grey and orange of the pre-painted sprites (default*Color). -->
+
+	<ThingDef Name="KCC_CastellaxBase" ParentName="BaseMechanoidWalker" Abstract="True">
+		<statBases>
+			<MoveSpeed>4.5</MoveSpeed>
+			<ArmorRating_Sharp>1.20</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.50</ArmorRating_Blunt>
+			<Mass>250</Mass>
+			<PsychicSensitivity>0.65</PsychicSensitivity>
+			<!-- Mechs have no skills and get a flat 8 shooting / 4 melee hit / 0 dodge instead, so these are (skill - that) for shooting 13, melee 5.
+			     No MeleeDodgeChance: the melee skill is there so these big, bulky mechs hit consistently, not so they dodge. -->
+			<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+			<MeleeHitChance>1</MeleeHitChance>
+		</statBases>
+		<race>
+			<body>MechanicalCentipede</body>
+			<baseBodySize>4.5</baseBodySize>
+			<!-- Not in the spec. Same as the vanilla Centipede, so the higher armour makes these tougher than it. -->
+			<baseHealthScale>4.32</baseHealthScale>
+			<mechWeightClass>Heavy</mechWeightClass>
+			<lifeStageAges Inherit="False">
+				<li>
+					<def>MechanoidFullyFormed</def>
+					<minAge>0</minAge>
+					<soundWounded>Pawn_Mech_Centipede_Wounded</soundWounded>
+					<soundDeath>Pawn_Mech_Centipede_Death</soundDeath>
+					<soundCall>Pawn_Mech_Centipede_Call</soundCall>
+				</li>
+			</lifeStageAges>
+		</race>
+		<tools Inherit="False">
+			<li>
+				<label>head</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>17</power>
+				<cooldownTime>2.6</cooldownTime>
+				<linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+				<ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+			</li>
+		</tools>
+	</ThingDef>
+
+	<PawnKindDef Name="KCC_CastellaxKindBase" ParentName="BaseMechanoidKind" Abstract="True">
+		<weaponMoney>9999~9999</weaponMoney>
+		<techHediffsChance>1</techHediffsChance>
+		<techHediffsMoney>9999~9999</techHediffsMoney>
+		<maxPerGroup>4</maxPerGroup>
+		<controlGroupPortraitZoom>0.9</controlGroupPortraitZoom>
+	</PawnKindDef>
+
+	<!--__________ Castellax Bellator __________-->
+
+	<ThingDef ParentName="KCC_CastellaxBase">
+		<defName>KCC_Castellax_Bellator</defName>
+		<label>Castellax Bellator</label>
+		<description>A heavy cybernetic warform armed with a wrist bolter, a machine gripper and a shoulder-slaved heavy bolt mauler.</description>
+		<statBases>
+			<MarketValue>6500</MarketValue>
+			<BandwidthCost>5</BandwidthCost>
+		</statBases>
+		<comps>
+			<li Class="Core40k.CompProperties_MultiColorPawn" MayRequire="Phonicmas.RimDark.FrameworkCore">
+				<colorMaskAmount>3</colorMaskAmount>
+				<defaultPrimaryColor>(189, 80, 62)</defaultPrimaryColor>
+				<defaultSecondaryColor>(91, 91, 91)</defaultSecondaryColor>
+				<defaultTertiaryColor>(199, 129, 86)</defaultTertiaryColor>
+			</li>
+			<li Class="CyberneticaCohort.CompProperties_ShoulderTurret">
+				<turretDef>KCC_Turret_HeavyBoltMauler</turretDef>
+				<warmupTime>2.5</warmupTime>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<PawnKindDef ParentName="KCC_CastellaxKindBase">
+		<defName>KCC_Castellax_Bellator</defName>
+		<label>Castellax Bellator</label>
+		<race>KCC_Castellax_Bellator</race>
+		<combatPower>650</combatPower>
+		<weaponTags>
+			<li>KCC_WristBolter</li>
+		</weaponTags>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Mechanoid/KCC/Vanilla/CastellaxBellatorBolter/KCC_V_CastellaxBellatorBolter</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>3.4</drawSize>
+					<shadowData>
+						<volume>(0.6, 0.8, 0.6)</volume>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+	</PawnKindDef>
+
+	<!--__________ Castellax Venator __________-->
+
+	<ThingDef ParentName="KCC_CastellaxBase">
+		<defName>KCC_Castellax_Venator</defName>
+		<label>Castellax Venator</label>
+		<description>A heavy cybernetic warform armed with a wrist bolter, a machine gripper and a shoulder-slaved darkfire lance, built to hunt other war machines at range.</description>
+		<statBases>
+			<MarketValue>7500</MarketValue>
+			<BandwidthCost>6</BandwidthCost>
+		</statBases>
+		<comps>
+			<li Class="Core40k.CompProperties_MultiColorPawn" MayRequire="Phonicmas.RimDark.FrameworkCore">
+				<colorMaskAmount>3</colorMaskAmount>
+				<defaultPrimaryColor>(189, 80, 62)</defaultPrimaryColor>
+				<defaultSecondaryColor>(91, 91, 91)</defaultSecondaryColor>
+				<defaultTertiaryColor>(199, 129, 86)</defaultTertiaryColor>
+			</li>
+			<li Class="CyberneticaCohort.CompProperties_ShoulderTurret">
+				<turretDef>KCC_Turret_DarkfireLance</turretDef>
+				<warmupTime>5</warmupTime>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<PawnKindDef ParentName="KCC_CastellaxKindBase">
+		<defName>KCC_Castellax_Venator</defName>
+		<label>Castellax Venator</label>
+		<race>KCC_Castellax_Venator</race>
+		<combatPower>500</combatPower>
+		<weaponTags>
+			<li>KCC_WristBolter</li>
+		</weaponTags>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Mechanoid/KCC/Vanilla/CastellaxVenator/KCC_V_CastellaxVenator</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>3.4</drawSize>
+					<shadowData>
+						<volume>(0.6, 0.8, 0.6)</volume>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+	</PawnKindDef>
+
+	<!--__________ Castellax Devastator __________-->
+
+	<ThingDef ParentName="KCC_CastellaxBase">
+		<defName>KCC_Castellax_Devastator</defName>
+		<label>Castellax Devastator</label>
+		<description>A heavy cybernetic warform armed with a power blade and a shoulder-slaved multi-melta, purpose-built for clearing entrenched positions.</description>
+		<statBases>
+			<MarketValue>6500</MarketValue>
+			<BandwidthCost>5</BandwidthCost>
+			<!-- Shooting 11, melee 10 -->
+			<ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+			<MeleeHitChance>6</MeleeHitChance>
+		</statBases>
+		<comps>
+			<li Class="Core40k.CompProperties_MultiColorPawn" MayRequire="Phonicmas.RimDark.FrameworkCore">
+				<colorMaskAmount>3</colorMaskAmount>
+				<defaultPrimaryColor>(189, 80, 62)</defaultPrimaryColor>
+				<defaultSecondaryColor>(91, 91, 91)</defaultSecondaryColor>
+				<defaultTertiaryColor>(199, 129, 86)</defaultTertiaryColor>
+			</li>
+			<li Class="CyberneticaCohort.CompProperties_ShoulderTurret">
+				<turretDef>KCC_Turret_MultiMelta</turretDef>
+				<warmupTime>1.25</warmupTime>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<PawnKindDef ParentName="KCC_CastellaxKindBase">
+		<defName>KCC_Castellax_Devastator</defName>
+		<label>Castellax Devastator</label>
+		<race>KCC_Castellax_Devastator</race>
+		<combatPower>500</combatPower>
+		<weaponTags>
+			<li>KCC_PowerBlade</li>
+		</weaponTags>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Mechanoid/KCC/Vanilla/CastellaxBellatorFlamer/KCC_V_CastellaxBellatorFlamer</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>3.4</drawSize>
+					<shadowData>
+						<volume>(0.6, 0.8, 0.6)</volume>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+	</PawnKindDef>
+
+</Defs>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- Melta: burns and ignites like vanilla Flame, but deals full damage to non-flammable buildings (Flame is scaled
+	     by flammability, down to 5% on stone) and is resisted by sharp armour rather than heat armour, which vanilla
+	     mechanoids have at 200%. -->
+	<DamageDef ParentName="Flame">
+		<defName>KCC_Melta</defName>
+		<label>melta</label>
+		<deathMessage>{0} has been melted to death.</deathMessage>
+		<armorCategory>Sharp</armorCategory>
+		<scaleDamageToBuildingsBasedOnFlammability>false</scaleDamageToBuildingsBasedOnFlammability>
+	</DamageDef>
+
+</Defs>

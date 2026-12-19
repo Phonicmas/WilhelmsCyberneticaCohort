@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <Core40k.ColourPresetDef Name="BEWH_MechsColourPresets" Abstract="True">
+        <appliesTo>
+            <li>KCC_Castellax_Bellator</li>
+            <li>KCC_Castellax_Venator</li>
+            <li>KCC_Castellax_Devastator</li>
+            <li>KCC_Domitar</li>
+            <li>KCC_Thallax_Ordinator</li>
+            <li>KCC_Thallax_Lancer</li>
+            <li>KCC_Thallax_Fusileer</li>
+            <li>KCC_Thallax_Devastator</li>
+            <li>KCC_Thanatar_Cavas</li>
+            <li>KCC_Thanatar_Calix</li>
+            <li>KCC_Ursarax</li>
+        </appliesTo>
+        <appliesToKind>Armor</appliesToKind>
+        <colorAmount>3</colorAmount>
+    </Core40k.ColourPresetDef>
+
+    <Core40k.ColourPresetDef ParentName="BEWH_MechsColourPresets">
+        <defName>BEWH_MechColourI</defName>
+        <label>Scheme 1</label>
+        <primaryColour>(96,148,122)</primaryColour>
+        <secondaryColour>(74,74,74)</secondaryColour>
+        <tertiaryColour>(191,129,91)</tertiaryColour>
+    </Core40k.ColourPresetDef>
+
+    <Core40k.ColourPresetDef ParentName="BEWH_MechsColourPresets">
+        <defName>BEWH_MechColourII</defName>
+        <label>Scheme 2</label>
+        <primaryColour>(74,74,74)</primaryColour>
+        <secondaryColour>(241,223,212)</secondaryColour>
+		<tertiaryColour>(170,78,76)</tertiaryColour>
+    </Core40k.ColourPresetDef>
+
+    <Core40k.ColourPresetDef ParentName="BEWH_MechsColourPresets">
+        <defName>BEWH_MechColourIII</defName>
+        <label>Scheme 3</label>
+        <primaryColour>(199,129,86)</primaryColour>
+        <secondaryColour>(170,78,76)</secondaryColour>
+        <tertiaryColour>(91,91,91)</tertiaryColour>
+    </Core40k.ColourPresetDef>
+
+    <Core40k.ColourPresetDef ParentName="BEWH_MechsColourPresets">
+        <defName>BEWH_MechColourIV</defName>
+        <label>Scheme 4</label>
+        <primaryColour>(77,99,159)</primaryColour>
+        <secondaryColour>(91,91,91)</secondaryColour>
+        <tertiaryColour>(144,73,71)</tertiaryColour>
+    </Core40k.ColourPresetDef>
+</Defs>

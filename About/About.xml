@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+
+	<packageId>Kentrh.CyberneticaCohort</packageId>
+	<author>Wilhelm, Rick, Phonicmas and Mewn Goddess</author>
+	<name>Wilhelm's Cybernetica Cohort</name>
+	<description>Adds eleven combat mechanoids of the Legio Cybernetica for your mechanitor to gestate, spread over the standard, high and ultra mechtech research. They also turn up in mechanoid raids.
+
+Standard mechtech
+- Thallax Ordinator, Lancer, Fusileer and Devastator: shock troops, each with its own gun.
+- Ursarax: a melee hunter with lightning claws.
+
+High mechtech
+- Castellax Bellator, Venator and Devastator: heavy battle-automata with an arm weapon and a shoulder weapon.
+- Domitar: a graviton hammer and a shoulder rocket launcher.
+
+Ultra mechtech
+- Thanatar Cavas and Calix: siege-automata with a plasma bombard or a heavy lascannon.
+
+The shoulder weapons of the larger mechs fire on their own, also while the mech is in melee. You can give them a target or tell them to hold fire.
+
+Optional
+- RimDark 40k - Framework: paint each mech in three colours, and bolt, rocket and las weapons use its projectile art and muzzle flashes.
+- Codex Rimperialis - Grimworld: plasma weapons use its projectile art.
+
+Sprites by Mewn Goddess.
+Code and XML by Phonicmas.</description>
+	<supportedVersions>
+		<li>1.6</li>
+		<li>1.7</li>
+	</supportedVersions>
+	<modDependencies>
+		<li>
+			<packageId>Ludeon.RimWorld.Biotech</packageId>
+			<displayName>Biotech</displayName>
+			<steamWorkshopUrl>https://store.steampowered.com/app/1841360</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>Ludeon.RimWorld.Biotech</li>
+		<li>Phonicmas.RimDark.FrameworkCore</li>
+	</loadAfter>
+
+</ModMetaData>

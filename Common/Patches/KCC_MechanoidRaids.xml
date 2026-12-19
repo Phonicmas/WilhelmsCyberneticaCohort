@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!--__________ Hostile Mechanoid Raids __________-->
+
+	<!-- A Cybernetica cohort raid group for the mechanoid faction. Vanilla's own groups have commonality 100 / 80 / 70 / 30 / 30 / 1,
+	     so 30 makes roughly one mech raid in ten a cohort. Raid points decide which mechs fit, so the Thanatars only show up in big raids. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers</xpath>
+		<value>
+			<li>
+				<kindDef>Combat</kindDef>
+				<commonality>30</commonality>
+				<options>
+					<KCC_Thallax_Ordinator>10</KCC_Thallax_Ordinator>
+					<KCC_Thallax_Lancer>10</KCC_Thallax_Lancer>
+					<KCC_Thallax_Fusileer>10</KCC_Thallax_Fusileer>
+					<KCC_Thallax_Devastator>10</KCC_Thallax_Devastator>
+					<KCC_Ursarax>10</KCC_Ursarax>
+					<KCC_Castellax_Bellator>5</KCC_Castellax_Bellator>
+					<KCC_Castellax_Venator>5</KCC_Castellax_Venator>
+					<KCC_Castellax_Devastator>5</KCC_Castellax_Devastator>
+					<KCC_Domitar>4</KCC_Domitar>
+					<KCC_Thanatar_Cavas>2</KCC_Thanatar_Cavas>
+					<KCC_Thanatar_Calix>2</KCC_Thanatar_Calix>
+				</options>
+			</li>
+		</value>
+	</Operation>
+
+</Patch>

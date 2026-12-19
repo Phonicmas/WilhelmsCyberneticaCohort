@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- Weapon art is 256 px, drawn at the Thallax body's scale (256 px at drawSize 1.7), so each graphicData uses drawSize 1.7. -->
+
+	<ThingDef Name="KCC_ThallaxGunBase" ParentName="BaseGun" Abstract="True">
+		<tradeability>None</tradeability>
+		<destroyOnDrop>true</destroyOnDrop>
+		<relicChance>0</relicChance>
+		<techLevel>Spacer</techLevel>
+		<statBases>
+			<Mass>15</Mass>
+		</statBases>
+		<tools>
+			<li>
+				<label>barrel</label>
+				<capacities>
+					<li>Blunt</li>
+					<li>Poke</li>
+				</capacities>
+				<power>9</power>
+				<armorPenetration>0.15</armorPenetration>
+				<cooldownTime>2.6</cooldownTime>
+			</li>
+			<li>
+				<label>stock</label>
+				<capacities>
+					<li>Blunt</li>
+					<li>Poke</li>
+				</capacities>
+				<power>9</power>
+				<armorPenetration>0.15</armorPenetration>
+				<cooldownTime>2.6</cooldownTime>
+			</li>
+		</tools>
+	</ThingDef>
+
+	<!--__________ Photon Thruster (Thallax Ordinator) __________-->
+
+	<ThingDef ParentName="KCC_ThallaxGunBase">
+		<defName>KCC_Gun_PhotonThruster</defName>
+		<label>photon thruster</label>
+		<description>A long-barreled photon thruster that fires a single searing beam of coherent light, capable of punching through the heaviest armor at extreme range.</description>
+		<graphicData>
+			<texPath>Things/Item/Equipment/WeaponRanged/KCC/KCC_PhotonThruster</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.85</drawSize>
+		</graphicData>
+		<uiIconScale>0.6</uiIconScale>
+		<statBases>
+			<MarketValue>1500</MarketValue>
+			<AccuracyTouch>0.60</AccuracyTouch>
+			<AccuracyShort>0.80</AccuracyShort>
+			<AccuracyMedium>0.90</AccuracyMedium>
+			<AccuracyLong>0.85</AccuracyLong>
+			<RangedWeapon_Cooldown>6.0</RangedWeapon_Cooldown>
+		</statBases>
+		<weaponTags>
+			<li>KCC_PhotonThruster</li>
+		</weaponTags>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>KCC_Bullet_PhotonThruster</defaultProjectile>
+				<warmupTime>5.0</warmupTime>
+				<range>44.9</range>
+				<burstShotCount>1</burstShotCount>
+				<soundCast>Shot_HellsphereCannonGun</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+			</li>
+		</verbs>
+        <modExtensions>
+          <li Class="VEF.Things.ThingDefExtension" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+            <weaponCarryDrawOffsets>
+              <south>
+                <angleOffset>-27</angleOffset>
+                <drawOffset>(0, 0, -0.15)</drawOffset>
+              </south>
+              <east>
+                <angleOffset>-27</angleOffset>
+                <drawOffset>(0, 0, -0.15)</drawOffset>
+              </east>
+              <west>
+                <angleOffset>27</angleOffset>
+                <drawOffset>(0, 0, -0.15)</drawOffset>
+              </west>
+              <north>
+                <angleOffset>-27</angleOffset>
+              </north>
+            </weaponCarryDrawOffsets>
+          </li>
+        </modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>KCC_Bullet_PhotonThruster</defName>
+		<label>photon beam</label>
+		<graphicData>
+			<texPath>Things/Projectile/Bullet_Small</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>100</damageAmountBase>
+			<armorPenetrationBase>1.00</armorPenetrationBase>
+			<stoppingPower>2</stoppingPower>
+			<speed>150</speed>
+		</projectile>
+	</ThingDef>
+
+	<!--__________ Lightning Gun (Thallax Lancer) __________-->
+
+	<ThingDef ParentName="KCC_ThallaxGunBase">
+		<defName>KCC_Gun_LightningGun</defName>
+		<label>lightning gun</label>
+		<description>A rapid-fire arc weapon that spits bursts of charged rounds, shredding flesh while disrupting nearby electronics.</description>
+		<graphicData>
+			<texPath>Things/Item/Equipment/WeaponRanged/KCC/KCC_LightningGun</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.6</drawSize>
+		</graphicData>
+		<uiIconScale>0.7</uiIconScale>
+		<statBases>
+			<MarketValue>1300</MarketValue>
+			<AccuracyTouch>0.65</AccuracyTouch>
+			<AccuracyShort>0.85</AccuracyShort>
+			<AccuracyMedium>0.95</AccuracyMedium>
+			<AccuracyLong>0.75</AccuracyLong>
+			<RangedWeapon_Cooldown>2.7</RangedWeapon_Cooldown>
+		</statBases>
+		<weaponTags>
+			<li>KCC_LightningGun</li>
+		</weaponTags>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>KCC_Bullet_LightningGun</defaultProjectile>
+				<warmupTime>1.7</warmupTime>
+				<range>34.9</range>
+				<burstShotCount>3</burstShotCount>
+				<ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+				<soundCast>Shot_Spiner</soundCast>
+				<soundCastTail>GunTail_Medium</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+			</li>
+		</verbs>
+        <modExtensions>
+          <li Class="VEF.Things.ThingDefExtension" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+            <weaponCarryDrawOffsets>
+              <south>
+                <angleOffset>-27</angleOffset>
+                <drawOffset>(0, 0, -0.15)</drawOffset>
+              </south>
+              <east>
+                <angleOffset>-27</angleOffset>
+                <drawOffset>(0, 0, -0.15)</drawOffset>
+              </east>
+              <west>
+                <angleOffset>27</angleOffset>
+                <drawOffset>(0, 0, -0.15)</drawOffset>
+              </west>
+              <north>
+                <angleOffset>-27</angleOffset>
+              </north>
+            </weaponCarryDrawOffsets>
+          </li>
+        </modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>KCC_Bullet_LightningGun</defName>
+		<label>arc round</label>
+		<graphicData>
+			<texPath>Things/Projectile/Bullet_Small</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>30</damageAmountBase>
+			<armorPenetrationBase>0.55</armorPenetrationBase>
+			<stoppingPower>1.5</stoppingPower>
+			<speed>130</speed>
+			<extraDamages>
+				<li>
+					<def>EMP</def>
+					<amount>5</amount>
+				</li>
+			</extraDamages>
+		</projectile>
+	</ThingDef>
+
+	<!--__________ Phased Plasma Fusil (Thallax Fusileer) __________-->
+
+	<ThingDef ParentName="KCC_ThallaxGunBase">
+		<defName>KCC_Gun_PhasedPlasmaFusil</defName>
+		<label>phased plasma fusil</label>
+		<description>A mid-ranged plasma weapon that lobs a superheated bolt which detonates violently on impact.</description>
+		<graphicData>
+			<texPath>Things/Item/Equipment/WeaponRanged/KCC/KCC_PhasedPlasmaFusil</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.65</drawSize>
+		</graphicData>
+		<uiIconScale>0.7</uiIconScale>
+		<statBases>
+			<MarketValue>1300</MarketValue>
+			<AccuracyTouch>0.65</AccuracyTouch>
+			<AccuracyShort>0.85</AccuracyShort>
+			<AccuracyMedium>0.95</AccuracyMedium>
+			<AccuracyLong>0.75</AccuracyLong>
+			<RangedWeapon_Cooldown>8.4</RangedWeapon_Cooldown>
+		</statBases>
+		<weaponTags>
+			<li>KCC_PhasedPlasmaFusil</li>
+		</weaponTags>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>KCC_Bullet_PhasedPlasmaFusil</defaultProjectile>
+				<warmupTime>1.25</warmupTime>
+				<range>29.9</range>
+				<burstShotCount>1</burstShotCount>
+				<forcedMissRadius>2.5</forcedMissRadius>
+				<soundCast>Shot_Shotgun</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+			</li>
+		</verbs>
+        <modExtensions>
+          <li Class="VEF.Things.ThingDefExtension" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+            <weaponCarryDrawOffsets>
+              <south>
+                <angleOffset>-27</angleOffset>
+                <drawOffset>(0, 0, -0.15)</drawOffset>
+              </south>
+              <east>
+                <angleOffset>-27</angleOffset>
+                <drawOffset>(0, 0, -0.15)</drawOffset>
+              </east>
+              <west>
+                <angleOffset>27</angleOffset>
+                <drawOffset>(0, 0, -0.15)</drawOffset>
+              </west>
+              <north>
+                <angleOffset>-27</angleOffset>
+              </north>
+            </weaponCarryDrawOffsets>
+          </li>
+        </modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>KCC_Bullet_PhasedPlasmaFusil</defName>
+		<label>plasma bolt</label>
+		<thingClass>Projectile_Explosive</thingClass>
+		<graphicData>
+			<!-- Vanilla stand-in; Common/Mods/CodexRimperialis swaps in real plasma art when that mod is loaded -->
+			<texPath>Things/Projectile/Charge_Small</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+			<drawSize>1.3</drawSize>
+		</graphicData>
+		<projectile>
+			<damageDef>Bomb</damageDef>
+			<damageAmountBase>25</damageAmountBase>
+			<armorPenetrationBase>0.55</armorPenetrationBase>
+			<stoppingPower>1.5</stoppingPower>
+			<speed>130</speed>
+			<explosionRadius>1.9</explosionRadius>
+		</projectile>
+	</ThingDef>
+
+	<!--__________ Multi-Melta (Thallax Devastator) __________-->
+
+	<ThingDef ParentName="KCC_ThallaxGunBase">
+		<defName>KCC_Gun_MultiMelta</defName>
+		<label>multi-melta</label>
+		<description>A short-ranged melta weapon that fires a single devastating blast of superheated energy, capable of vaporizing armor plate outright.</description>
+		<graphicData>
+			<texPath>Things/Item/Equipment/WeaponRanged/KCC/KCC_MultiMelta</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.58</drawSize>
+		</graphicData>
+		<uiIconScale>0.7</uiIconScale>
+		<statBases>
+			<MarketValue>1500</MarketValue>
+			<AccuracyTouch>0.85</AccuracyTouch>
+			<AccuracyShort>0.85</AccuracyShort>
+			<AccuracyMedium>0.65</AccuracyMedium>
+			<AccuracyLong>0.55</AccuracyLong>
+			<RangedWeapon_Cooldown>7.55</RangedWeapon_Cooldown>
+		</statBases>
+		<weaponTags>
+			<li>KCC_MultiMelta</li>
+		</weaponTags>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>KCC_Bullet_MultiMelta</defaultProjectile>
+				<warmupTime>1.25</warmupTime>
+				<range>19.9</range>
+				<burstShotCount>1</burstShotCount>
+				<soundCast>Shot_Slugthrower</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+			</li>
+		</verbs>
+        <modExtensions>
+          <li Class="VEF.Things.ThingDefExtension" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+            <weaponCarryDrawOffsets>
+              <south>
+                <angleOffset>-27</angleOffset>
+                <drawOffset>(0, 0, -0.15)</drawOffset>
+              </south>
+              <east>
+                <angleOffset>-27</angleOffset>
+                <drawOffset>(0, 0, -0.15)</drawOffset>
+              </east>
+              <west>
+                <angleOffset>27</angleOffset>
+                <drawOffset>(0, 0, -0.15)</drawOffset>
+              </west>
+              <north>
+                <angleOffset>-27</angleOffset>
+              </north>
+            </weaponCarryDrawOffsets>
+          </li>
+        </modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>KCC_Bullet_MultiMelta</defName>
+		<label>melta blast</label>
+		<graphicData>
+			<!-- The vanilla inferno cannon shot -->
+			<texPath>Things/Projectile/LauncherShot</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+			<color>(254,189,58)</color>
+		</graphicData>
+		<projectile>
+			<damageDef>KCC_Melta</damageDef>
+			<damageAmountBase>75</damageAmountBase>
+			<armorPenetrationBase>0.85</armorPenetrationBase>
+			<stoppingPower>1.5</stoppingPower>
+			<speed>130</speed>
+		</projectile>
+	</ThingDef>
+
+</Defs>

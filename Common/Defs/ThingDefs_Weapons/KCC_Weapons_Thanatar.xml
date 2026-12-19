@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<ThingDef Name="KCC_ThanatarGunBase" ParentName="BaseGun" Abstract="True">
+		<tradeability>None</tradeability>
+		<destroyOnDrop>true</destroyOnDrop>
+		<relicChance>0</relicChance>
+		<techLevel>Spacer</techLevel>
+		<statBases>
+			<Mass>60</Mass>
+		</statBases>
+	</ThingDef>
+
+	<!--__________ Twin Heavy Bolt Mauler __________-->
+
+	<ThingDef ParentName="KCC_ThanatarGunBase">
+		<defName>KCC_Gun_TwinHeavyBoltMauler</defName>
+		<label>twin heavy bolt mauler</label>
+		<description>A pair of slaved heavy bolters firing in unison, capable of tearing through infantry and light vehicles in a single volley.</description>
+		<graphicData>
+			<texPath>Things/Item/Equipment/WeaponRanged/KCC/KCC_CombiCharger</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.85</drawSize>
+		</graphicData>
+		<uiIconScale>0.7</uiIconScale>
+		<statBases>
+			<MarketValue>2200</MarketValue>
+			<AccuracyTouch>0.55</AccuracyTouch>
+			<AccuracyShort>0.60</AccuracyShort>
+			<AccuracyMedium>0.60</AccuracyMedium>
+			<AccuracyLong>0.45</AccuracyLong>
+			<RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+		</statBases>
+		<weaponTags>
+			<li>KCC_TwinHeavyBoltMauler</li>
+		</weaponTags>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>KCC_Bullet_HeavyBoltMauler</defaultProjectile>
+				<warmupTime>2.92</warmupTime>
+				<range>33.9</range>
+				<burstShotCount>30</burstShotCount>
+				<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+				<soundCast>Shot_HellsphereCannonGun</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+			</li>
+		</verbs>
+		<tools>
+			<li>
+				<label>manipulator</label>
+				<capacities>
+					<li>Blunt</li>
+					<li>Poke</li>
+				</capacities>
+				<power>42</power>
+				<armorPenetration>0.23</armorPenetration>
+				<cooldownTime>2.5</cooldownTime>
+			</li>
+		</tools>
+		<modExtensions>
+		  <li Class="VEF.Things.ThingDefExtension" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+            <weaponCarryDrawOffsets>
+              <south>
+                <angleOffset>-20</angleOffset>
+                <drawOffset>(-0.4, 0, -0.3)</drawOffset>
+              </south>
+              <east>
+			    <angleOffset>-20</angleOffset>
+                <drawOffset>(0, 0, -0.3)</drawOffset>
+              </east>
+              <west>
+			    <angleOffset>20</angleOffset>
+                <drawOffset>(0, 0, -0.3)</drawOffset>
+              </west>
+            </weaponCarryDrawOffsets>
+          </li>
+        </modExtensions>
+	</ThingDef>
+
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>KCC_Bullet_HeavyBoltMauler</defName>
+		<label>heavy bolt round</label>
+		<graphicData>
+			<!-- Vanilla stand-in; Common/Mods/RimDark swaps in the framework's projectile art when it is loaded -->
+			<texPath>Things/Projectile/Bullet_Small</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>25</damageAmountBase>
+			<armorPenetrationBase>0.35</armorPenetrationBase>
+			<stoppingPower>1.5</stoppingPower>
+			<speed>130</speed>
+		</projectile>
+	</ThingDef>
+
+	<!--__________ Thanatar Graviton Hammer (Thanatar Calix) __________-->
+
+	<ThingDef ParentName="KCC_ThanatarGunBase">
+		<defName>KCC_Gun_ThanatarGravitonHammer</defName>
+		<label>Thanatar graviton hammer</label>
+		<description>A colossal power hammer with an integrated twin heavy bolt mauler built into the forearm, letting its wielder soften a target at range before crushing it outright. The hammer's head carries a secondary graviton discharge that disrupts electronics on impact.</description>
+		<graphicData>
+			<texPath>Things/Item/Equipment/WeaponRanged/KCC/KCC_GravitonRam</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.7</drawSize>
+		</graphicData>
+		<uiIconScale>0.75</uiIconScale>
+		<statBases>
+			<MarketValue>2600</MarketValue>
+			<AccuracyTouch>0.55</AccuracyTouch>
+			<AccuracyShort>0.60</AccuracyShort>
+			<AccuracyMedium>0.60</AccuracyMedium>
+			<AccuracyLong>0.45</AccuracyLong>
+			<RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+		</statBases>
+		<weaponTags>
+			<li>KCC_ThanatarGravitonHammer</li>
+		</weaponTags>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>KCC_Bullet_HeavyBoltMauler</defaultProjectile>
+				<warmupTime>2.92</warmupTime>
+				<range>33.9</range>
+				<burstShotCount>30</burstShotCount>
+				<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+				<soundCast>Shot_HellsphereCannonGun</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+			</li>
+		</verbs>
+		<tools>
+			<li>
+				<label>manipulator</label>
+				<capacities>
+					<li>Blunt</li>
+					<li>Poke</li>
+				</capacities>
+				<power>42</power>
+				<armorPenetration>0.23</armorPenetration>
+				<cooldownTime>2.5</cooldownTime>
+			</li>
+			<li>
+				<label>hammer head</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>92</power>
+				<armorPenetration>0.55</armorPenetration>
+				<cooldownTime>3.5</cooldownTime>
+				<extraMeleeDamages>
+					<li>
+						<def>EMP</def>
+						<amount>20</amount>
+					</li>
+				</extraMeleeDamages>
+			</li>
+		</tools>
+		<modExtensions>
+		  <li Class="VEF.Things.ThingDefExtension" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+            <weaponCarryDrawOffsets>
+              <south>
+                <angleOffset>-20</angleOffset>
+                <drawOffset>(-0.4, 0, -0.25)</drawOffset>
+              </south>
+              <east>
+			    <angleOffset>-20</angleOffset>
+                <drawOffset>(0, 0, -0.25)</drawOffset>
+              </east>
+              <west>
+			    <angleOffset>20</angleOffset>
+                <drawOffset>(0, 0, -0.25)</drawOffset>
+              </west>
+            </weaponCarryDrawOffsets>
+          </li>
+        </modExtensions>
+	</ThingDef>
+
+</Defs>

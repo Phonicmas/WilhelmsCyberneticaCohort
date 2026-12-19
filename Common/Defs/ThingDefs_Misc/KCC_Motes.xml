@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!--__________ Shoulder Turret Muzzle Flashes __________-->
+
+	<!-- Spawned by CompShoulderTurret on every shot (muzzleFlashMote on the comp), in front of the mech and turned towards
+	     the target. These use vanilla art; Common/Mods/RimDark swaps in the framework's animated frames when it is loaded. -->
+
+	<ThingDef Name="KCC_MuzzleFlashBase" ParentName="MoteBase" Abstract="True">
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<mote>
+			<fadeInTime>0</fadeInTime>
+			<solidTime>0.05</solidTime>
+			<fadeOutTime>0.25</fadeOutTime>
+			<growthRate>0</growthRate>
+		</mote>
+	</ThingDef>
+
+	<!-- Heavy lascannon (Thanatar Calix) -->
+	<ThingDef ParentName="KCC_MuzzleFlashBase">
+		<defName>KCC_Mote_LaserFlash</defName>
+		<graphicData>
+			<texPath>Things/Mote/ShotFlash</texPath>
+			<graphicClass>Graphic_Mote</graphicClass>
+			<shaderType>MoteGlow</shaderType>
+			<color>(1, 0.35, 0.3)</color>
+			<drawSize>3</drawSize>
+		</graphicData>
+	</ThingDef>
+
+	<!-- Rocket launcher hood (Domitar) -->
+	<ThingDef ParentName="KCC_MuzzleFlashBase">
+		<defName>KCC_Mote_RocketFlash</defName>
+		<graphicData>
+			<texPath>Things/Mote/ShotFlash</texPath>
+			<graphicClass>Graphic_Mote</graphicClass>
+			<shaderType>MoteGlow</shaderType>
+			<drawSize>3.5</drawSize>
+		</graphicData>
+	</ThingDef>
+
+</Defs>

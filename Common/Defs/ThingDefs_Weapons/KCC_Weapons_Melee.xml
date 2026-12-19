@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- Melee weapons the mechs hold, so they're drawn in hand like the guns. Same handling as the guns: no trade, no
+	     crafting, destroyed when dropped. Draw size follows the body's scale like the guns (see their files). -->
+
+	<ThingDef Name="KCC_MechMeleeWeaponBase" ParentName="BaseWeapon" Abstract="True">
+		<tradeability>None</tradeability>
+		<destroyOnDrop>true</destroyOnDrop>
+		<relicChance>0</relicChance>
+		<techLevel>Spacer</techLevel>
+		<thingCategories>
+			<li>WeaponsMelee</li>
+		</thingCategories>
+		<weaponClasses>
+			<li>Melee</li>
+		</weaponClasses>
+	</ThingDef>
+
+	<!--__________ Lightning Claw (Ursarax) __________-->
+
+	<ThingDef ParentName="KCC_MechMeleeWeaponBase">
+		<defName>KCC_Melee_LightningClaw</defName>
+		<label>lightning claw</label>
+		<description>A set of energised talons wreathed in a disruption field, capable of shearing through armor plate.</description>
+		<graphicData>
+			<texPath>Things/Item/Equipment/WeaponRanged/KCC/KCC_LightningClaw</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>0.8</drawSize>
+		</graphicData>
+		<uiIconScale>1.1</uiIconScale>
+		<statBases>
+			<Mass>15</Mass>
+			<MarketValue>1000</MarketValue>
+		</statBases>
+		<weaponTags>
+			<li>KCC_LightningClaw</li>
+		</weaponTags>
+		<tools>
+			<li>
+				<label>claw</label>
+				<capacities>
+					<li>Cut</li>
+				</capacities>
+				<power>22</power>
+				<armorPenetration>0.50</armorPenetration>
+				<cooldownTime>2</cooldownTime>
+			</li>
+			<li>
+				<label>claw tips</label>
+				<capacities>
+					<li>Stab</li>
+				</capacities>
+				<power>22</power>
+				<armorPenetration>0.50</armorPenetration>
+				<cooldownTime>2</cooldownTime>
+			</li>
+		</tools>
+        <modExtensions>
+          <li Class="VEF.Things.ThingDefExtension" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+            <weaponCarryDrawOffsets>
+              <south>
+                <angleOffset>-20</angleOffset>
+                <drawOffset>(-0.3, 0, -0.1)</drawOffset>
+              </south>
+              <east>
+                <angleOffset>-20</angleOffset>
+                <drawOffset>(-0.1, 0, -0.1)</drawOffset>
+              </east>
+              <west>
+                <angleOffset>20</angleOffset>
+                <drawOffset>(0.1, 0, -0.1)</drawOffset>
+              </west>
+            </weaponCarryDrawOffsets>
+          </li>
+        </modExtensions>
+	</ThingDef>
+
+	<!--__________ Graviton Hammer (Domitar) __________-->
+
+	<ThingDef ParentName="KCC_MechMeleeWeaponBase">
+		<defName>KCC_Melee_GravitonHammer</defName>
+		<label>graviton hammer</label>
+		<description>A massive hammer whose graviton field crushes bone and warps armor plate, and whose discharge scrambles machinery.</description>
+		<graphicData>
+			<texPath>Things/Item/Equipment/WeaponRanged/KCC/KCC_GravitonHammer</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>1.6</drawSize>
+		</graphicData>
+		<uiIconScale>0.7</uiIconScale>
+		<statBases>
+			<Mass>30</Mass>
+			<MarketValue>1500</MarketValue>
+		</statBases>
+		<weaponTags>
+			<li>KCC_GravitonHammer</li>
+		</weaponTags>
+		<tools>
+			<li>
+				<label>housing</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>15</power>
+				<armorPenetration>0.22</armorPenetration>
+				<cooldownTime>2</cooldownTime>
+			</li>
+			<li>
+				<label>head</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>35</power>
+				<armorPenetration>0.50</armorPenetration>
+				<cooldownTime>3</cooldownTime>
+				<extraMeleeDamages>
+					<li>
+						<def>EMP</def>
+						<amount>12</amount>
+					</li>
+				</extraMeleeDamages>
+			</li>
+		</tools>
+        <modExtensions>
+          <li Class="VEF.Things.ThingDefExtension" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+            <weaponCarryDrawOffsets>
+              <south>
+                <angleOffset>-20</angleOffset>
+                <drawOffset>(-0.33, 0, -0.1)</drawOffset>
+              </south>
+              <east>
+                <angleOffset>-20</angleOffset>
+              </east>
+              <west>
+                <angleOffset>20</angleOffset>
+              </west>
+            </weaponCarryDrawOffsets>
+          </li>
+        </modExtensions>
+	</ThingDef>
+
+</Defs>

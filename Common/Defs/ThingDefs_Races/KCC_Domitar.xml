@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- Sprites: each pawnkind draws its pre-painted sprite from Textures/Things/Pawn/Mechanoid/KCC/Vanilla, with no mask.
+	     With the RimDark framework, Common/Mods/RimDark/Patches/KCC_RimDarkGraphics.xml swaps in the greyscale sprite
+	     from KCC/RimDark, whose _northm etc. files are the three-channel colour mask.
+	     Body colouring (Core40k.CompProperties_MultiColorPawn) sits on each mech rather than the abstract base, so
+	     colorMaskAmount can follow each mech's sprite: 3 for the RimDark sprites. MayRequire keeps the RimDark framework
+	     optional. Start colours: the red, grey and orange of the pre-painted sprites (default*Color). -->
+
+	<!--__________ Domitar __________-->
+
+	<ThingDef ParentName="KCC_CastellaxBase">
+		<defName>KCC_Domitar</defName>
+		<label>Domitar</label>
+		<description>A towering cybernetic warform wielding a graviton hammer that crushes bone and warps armor plate, backed by a shoulder-mounted rocket launcher hood for softening targets before it closes.</description>
+		<statBases>
+			<MarketValue>7500</MarketValue>
+			<BandwidthCost>7</BandwidthCost>
+			<ArmorRating_Sharp>1.35</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+			<!-- Shooting 11, melee 11 -->
+			<ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+			<MeleeHitChance>7</MeleeHitChance>
+		</statBases>
+		<comps>
+			<li Class="Core40k.CompProperties_MultiColorPawn" MayRequire="Phonicmas.RimDark.FrameworkCore">
+				<colorMaskAmount>3</colorMaskAmount>
+				<defaultPrimaryColor>(189, 80, 62)</defaultPrimaryColor>
+				<defaultSecondaryColor>(91, 91, 91)</defaultSecondaryColor>
+				<defaultTertiaryColor>(199, 129, 86)</defaultTertiaryColor>
+			</li>
+			<li Class="CyberneticaCohort.CompProperties_ShoulderTurret">
+				<turretDef>KCC_Turret_RocketLauncherHood</turretDef>
+				<warmupTime>3.33</warmupTime>
+				<muzzleFlashMote>KCC_Mote_RocketFlash</muzzleFlashMote>
+				<muzzleFlashOffset>1.2</muzzleFlashOffset>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<PawnKindDef ParentName="KCC_CastellaxKindBase">
+		<defName>KCC_Domitar</defName>
+		<label>Domitar</label>
+		<race>KCC_Domitar</race>
+		<combatPower>500</combatPower>
+		<weaponTags>
+			<li>KCC_GravitonHammer</li>
+		</weaponTags>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/Pawn/Mechanoid/KCC/Vanilla/Domitar/KCC_V_Domitar</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>3.4</drawSize>
+					<shadowData>
+						<volume>(0.6, 0.8, 0.6)</volume>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+	</PawnKindDef>
+
+</Defs>

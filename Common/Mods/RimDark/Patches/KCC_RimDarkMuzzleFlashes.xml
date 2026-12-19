@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!--__________ RimDark Muzzle Flashes __________-->
+
+	<!-- Only loaded with the RimDark framework. Swaps the vanilla-art muzzle flashes for the framework's animated frames.
+	     Graphic_MoteFrames plays a folder's textures in name order once over the mote's lifetime, so solidTime sets the
+	     animation speed; the frames point up (north). The mote node here overrides the abstract base's by inheritance. -->
+
+	<!-- Heavy lascannon (Thanatar Calix) -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="KCC_Mote_LaserFlash"]/graphicData</xpath>
+		<value>
+			<graphicData>
+				<texPath>Things/Motes/BEWH_LaserFlash</texPath>
+				<graphicClass>CyberneticaCohort.Graphic_MoteFrames</graphicClass>
+				<drawSize>2.2</drawSize>
+			</graphicData>
+			<mote>
+				<solidTime>0.4</solidTime>
+				<fadeOutTime>0</fadeOutTime>
+			</mote>
+		</value>
+	</Operation>
+
+	<!-- Rocket launcher hood (Domitar); the frames are 128 x 184 px -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="KCC_Mote_RocketFlash"]/graphicData</xpath>
+		<value>
+			<graphicData>
+				<texPath>Things/Motes/BEWH_RocketFlash</texPath>
+				<graphicClass>CyberneticaCohort.Graphic_MoteFrames</graphicClass>
+				<drawSize>(1.8, 2.6)</drawSize>
+			</graphicData>
+			<mote>
+				<solidTime>0.3</solidTime>
+				<fadeOutTime>0</fadeOutTime>
+			</mote>
+		</value>
+	</Operation>
+
+</Patch>

@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- Costs sit a step above the vanilla mech of the same tier, since these are tougher:
+	     Lancer 75 steel / 75 plasteel / 4 components; Centipede 255 / 255 / 8; War queen 600 / 300 / 3 advanced components + chip. -->
+
+	<!--__________ Standard Mechtech __________-->
+
+	<RecipeDef Name="KCC_StandardMechRecipe" ParentName="BaseMechanoidRecipe" Abstract="True">
+		<gestationCycles>3</gestationCycles>
+		<researchPrerequisite>StandardMechtech</researchPrerequisite>
+		<displayPriority>210</displayPriority>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>100</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>100</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>SubcoreRegular</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+	</RecipeDef>
+
+	<RecipeDef ParentName="KCC_StandardMechRecipe">
+		<defName>KCC_Gestate_Thallax_Ordinator</defName>
+		<label>gestate Thallax Ordinator</label>
+		<description>Gestate a Thallax Ordinator mechanoid.</description>
+		<products>
+			<KCC_Thallax_Ordinator>1</KCC_Thallax_Ordinator>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>KCC_Thallax_Ordinator</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<RecipeDef ParentName="KCC_StandardMechRecipe">
+		<defName>KCC_Gestate_Thallax_Lancer</defName>
+		<label>gestate Thallax Lancer</label>
+		<description>Gestate a Thallax Lancer mechanoid.</description>
+		<products>
+			<KCC_Thallax_Lancer>1</KCC_Thallax_Lancer>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>KCC_Thallax_Lancer</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<RecipeDef ParentName="KCC_StandardMechRecipe">
+		<defName>KCC_Gestate_Thallax_Fusileer</defName>
+		<label>gestate Thallax Fusileer</label>
+		<description>Gestate a Thallax Fusileer mechanoid.</description>
+		<products>
+			<KCC_Thallax_Fusileer>1</KCC_Thallax_Fusileer>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>KCC_Thallax_Fusileer</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<RecipeDef ParentName="KCC_StandardMechRecipe">
+		<defName>KCC_Gestate_Thallax_Devastator</defName>
+		<label>gestate Thallax Devastator</label>
+		<description>Gestate a Thallax Devastator mechanoid.</description>
+		<products>
+			<KCC_Thallax_Devastator>1</KCC_Thallax_Devastator>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>KCC_Thallax_Devastator</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<RecipeDef ParentName="KCC_StandardMechRecipe">
+		<defName>KCC_Gestate_Ursarax</defName>
+		<label>gestate Ursarax</label>
+		<description>Gestate an Ursarax mechanoid.</description>
+		<products>
+			<KCC_Ursarax>1</KCC_Ursarax>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>KCC_Ursarax</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<!--__________ High Mechtech __________-->
+
+	<RecipeDef Name="KCC_HighMechRecipe" ParentName="BaseMechanoidRecipe" Abstract="True">
+		<gestationCycles>6</gestationCycles>
+		<researchPrerequisite>HighMechtech</researchPrerequisite>
+		<displayPriority>310</displayPriority>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>300</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>300</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>9</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>SubcoreHigh</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+	</RecipeDef>
+
+	<RecipeDef ParentName="KCC_HighMechRecipe">
+		<defName>KCC_Gestate_Castellax_Bellator</defName>
+		<label>gestate Castellax Bellator</label>
+		<description>Gestate a Castellax Bellator mechanoid armed with a power blade bolter and heavy bolt mauler.</description>
+		<products>
+			<KCC_Castellax_Bellator>1</KCC_Castellax_Bellator>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>KCC_Castellax_Bellator</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<RecipeDef ParentName="KCC_HighMechRecipe">
+		<defName>KCC_Gestate_Castellax_Venator</defName>
+		<label>gestate Castellax Venator</label>
+		<description>Gestate a Castellax Venator mechanoid.</description>
+		<products>
+			<KCC_Castellax_Venator>1</KCC_Castellax_Venator>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>KCC_Castellax_Venator</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<RecipeDef ParentName="KCC_HighMechRecipe">
+		<defName>KCC_Gestate_Castellax_Devastator</defName>
+		<label>gestate Castellax Devastator</label>
+		<description>Gestate a Castellax Devastator mechanoid armed with a power blade and a shoulder multi-melta.</description>
+		<products>
+			<KCC_Castellax_Devastator>1</KCC_Castellax_Devastator>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>KCC_Castellax_Devastator</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<RecipeDef ParentName="KCC_HighMechRecipe">
+		<defName>KCC_Gestate_Domitar</defName>
+		<label>gestate Domitar</label>
+		<description>Gestate a Domitar mechanoid.</description>
+		<gestationCycles>8</gestationCycles>
+		<ingredients Inherit="False">
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>350</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>350</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>SubcoreHigh</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<products>
+			<KCC_Domitar>1</KCC_Domitar>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>KCC_Domitar</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<!--__________ Ultra Mechtech __________-->
+
+	<RecipeDef Name="KCC_UltraMechRecipe" ParentName="BaseMechanoidRecipe" Abstract="True">
+		<gestationCycles>12</gestationCycles>
+		<researchPrerequisite>UltraMechtech</researchPrerequisite>
+		<displayPriority>410</displayPriority>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>600</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>400</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentSpacer</li>
+					</thingDefs>
+				</filter>
+				<count>4</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>NanostructuringChip</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>SubcoreHigh</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+	</RecipeDef>
+
+	<RecipeDef ParentName="KCC_UltraMechRecipe">
+		<defName>KCC_Gestate_Thanatar_Cavas</defName>
+		<label>gestate Thanatar Cavas</label>
+		<description>Gestate a Thanatar Cavas mechanoid.</description>
+		<products>
+			<KCC_Thanatar_Cavas>1</KCC_Thanatar_Cavas>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>KCC_Thanatar_Cavas</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+	<RecipeDef ParentName="KCC_UltraMechRecipe">
+		<defName>KCC_Gestate_Thanatar_Calix</defName>
+		<label>gestate Thanatar Calix</label>
+		<description>Gestate a Thanatar Calix mechanoid.</description>
+		<products>
+			<KCC_Thanatar_Calix>1</KCC_Thanatar_Calix>
+		</products>
+		<descriptionHyperlinks>
+			<ThingDef>KCC_Thanatar_Calix</ThingDef>
+		</descriptionHyperlinks>
+	</RecipeDef>
+
+</Defs>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- Shoulder weapons, mounted on the mech through CyberneticaCohort.CompProperties_ShoulderTurret on its race ThingDef.
+	     They fire on their own like turret buildings, also while the mech is in melee, and the player can set a target.
+	     - The warm-up goes in the comp's warmupTime. Keep the verb's warmupTime at 0 (or left out): a verb warm-up would stop the mech itself.
+	     - The cooldown between bursts is the verb's defaultCooldownTime, in seconds (spec ticks / 60).
+	     - minRange keeps explosive weapons from hitting their own mech: forcedMissRadius + explosion radius + 1.
+	     - The texture is a vanilla placeholder; it isn't drawn on the mech unless the comp gets renderNodeProperties. -->
+
+	<ThingDef Name="KCC_ShoulderTurretBase" ParentName="BaseWeaponTurret" Abstract="True">
+		<graphicData>
+			<texPath>Things/Item/Equipment/WeaponRanged/ChargeBlasterTurret</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<Mass>10</Mass>
+		</statBases>
+	</ThingDef>
+
+	<!--__________ Heavy Bolt Mauler (Castellax Bellator) __________-->
+
+	<ThingDef ParentName="KCC_ShoulderTurretBase">
+		<defName>KCC_Turret_HeavyBoltMauler</defName>
+		<label>heavy bolt mauler</label>
+		<description>A shoulder-slaved heavy bolt mauler. It tracks and fires on its own, independent of the mech's hand weapon, even while the mech is fighting in melee.</description>
+		<statBases>
+			<AccuracyTouch>0.55</AccuracyTouch>
+			<AccuracyShort>0.60</AccuracyShort>
+			<AccuracyMedium>0.60</AccuracyMedium>
+			<AccuracyLong>0.45</AccuracyLong>
+		</statBases>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<defaultProjectile>KCC_Bullet_HeavyBoltMauler</defaultProjectile>
+				<range>30.9</range>
+				<burstShotCount>15</burstShotCount>
+				<ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+				<defaultCooldownTime>1.5</defaultCooldownTime>
+				<soundCast>Shot_HellsphereCannonGun</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+			</li>
+		</verbs>
+	</ThingDef>
+
+	<!--__________ Darkfire Lance (Castellax Venator) __________-->
+
+	<ThingDef ParentName="KCC_ShoulderTurretBase">
+		<defName>KCC_Turret_DarkfireLance</defName>
+		<label>darkfire lance</label>
+		<description>A shoulder-slaved darkfire lance, built to hunt other war machines at range. It tracks and fires on its own, independent of the mech's hand weapon, even while the mech is fighting in melee.</description>
+		<statBases>
+			<AccuracyTouch>0.60</AccuracyTouch>
+			<AccuracyShort>0.80</AccuracyShort>
+			<AccuracyMedium>0.90</AccuracyMedium>
+			<AccuracyLong>0.85</AccuracyLong>
+		</statBases>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<defaultProjectile>KCC_Bullet_DarkfireLance</defaultProjectile>
+				<range>44.9</range>
+				<burstShotCount>1</burstShotCount>
+				<defaultCooldownTime>6</defaultCooldownTime>
+				<soundCast>Shot_HellsphereCannonGun</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+			</li>
+		</verbs>
+	</ThingDef>
+
+	<!--__________ Shoulder Multi-Melta (Castellax Devastator) __________-->
+
+	<ThingDef ParentName="KCC_ShoulderTurretBase">
+		<defName>KCC_Turret_MultiMelta</defName>
+		<label>shoulder multi-melta</label>
+		<description>A shoulder-slaved multi-melta, a short-ranged weapon that burns through the thickest armor. It tracks and fires on its own, independent of the mech's hand weapon, even while the mech is fighting in melee.</description>
+		<statBases>
+			<AccuracyTouch>0.85</AccuracyTouch>
+			<AccuracyShort>0.85</AccuracyShort>
+			<AccuracyMedium>0.65</AccuracyMedium>
+			<AccuracyLong>0.55</AccuracyLong>
+		</statBases>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<defaultProjectile>KCC_Bullet_MultiMelta</defaultProjectile>
+				<range>19.9</range>
+				<burstShotCount>1</burstShotCount>
+				<defaultCooldownTime>7.55</defaultCooldownTime>
+				<soundCast>Shot_Slugthrower</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+			</li>
+		</verbs>
+	</ThingDef>
+
+	<!--__________ Rocket Launcher Hood (Domitar) __________-->
+
+	<ThingDef ParentName="KCC_ShoulderTurretBase">
+		<defName>KCC_Turret_RocketLauncherHood</defName>
+		<label>rocket launcher hood</label>
+		<description>A single-tube shoulder rocket launcher. It tracks and fires on its own, independent of the mech's hammer, but won't fire at anything close enough for the blast to reach the mech itself.</description>
+		<statBases>
+			<AccuracyTouch>0.55</AccuracyTouch>
+			<AccuracyShort>0.65</AccuracyShort>
+			<AccuracyMedium>0.70</AccuracyMedium>
+			<AccuracyLong>0.60</AccuracyLong>
+		</statBases>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<defaultProjectile>KCC_Bullet_RocketLauncherHood</defaultProjectile>
+				<range>36</range>
+				<minRange>9.9</minRange>
+				<forcedMissRadius>5.0</forcedMissRadius>
+				<burstShotCount>1</burstShotCount>
+				<defaultCooldownTime>3.33</defaultCooldownTime>
+				<soundCast>InfernoCannon_Fire</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+				</targetParams>
+			</li>
+		</verbs>
+	</ThingDef>
+
+	<!--__________ Plasma Bombard (Thanatar Cavas) __________-->
+
+	<ThingDef ParentName="KCC_ShoulderTurretBase">
+		<defName>KCC_Turret_PlasmaBombard</defName>
+		<label>plasma bombard</label>
+		<description>A shoulder-mounted plasma bombard that lobs superheated shells over the battlefield. It tracks and fires on its own, independent of the mech's hand weapon, but won't fire at anything close enough for the blast to reach the mech itself.</description>
+		<statBases>
+			<AccuracyTouch>0.60</AccuracyTouch>
+			<AccuracyShort>0.80</AccuracyShort>
+			<AccuracyMedium>0.90</AccuracyMedium>
+			<AccuracyLong>0.85</AccuracyLong>
+		</statBases>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<defaultProjectile>KCC_Bullet_PlasmaBombard</defaultProjectile>
+				<range>49.9</range>
+				<minRange>10.9</minRange>
+				<forcedMissRadius>5.0</forcedMissRadius>
+				<burstShotCount>1</burstShotCount>
+				<defaultCooldownTime>11.33</defaultCooldownTime>
+				<soundCast>Shot_HellsphereCannonGun</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+				</targetParams>
+			</li>
+		</verbs>
+	</ThingDef>
+
+	<!--__________ Heavy Lascannon (Thanatar Calix) __________-->
+
+	<ThingDef ParentName="KCC_ShoulderTurretBase">
+		<defName>KCC_Turret_HeavyLascannon</defName>
+		<label>heavy lascannon</label>
+		<description>A shoulder-mounted heavy lascannon. It tracks and fires on its own, independent of the mech's hammer, but won't fire at anything close enough for the blast to reach the mech itself.</description>
+		<statBases>
+			<AccuracyTouch>0.60</AccuracyTouch>
+			<AccuracyShort>0.80</AccuracyShort>
+			<AccuracyMedium>0.90</AccuracyMedium>
+			<AccuracyLong>0.85</AccuracyLong>
+		</statBases>
+		<verbs>
+			<li>
+				<verbClass>Verb_Shoot</verbClass>
+				<defaultProjectile>KCC_Bullet_HeavyLascannon</defaultProjectile>
+				<range>49.9</range>
+				<minRange>3.9</minRange>
+				<!-- Explosive projectiles must have a forced miss radius; at 0.5 or less the shot doesn't scatter -->
+				<forcedMissRadius>0.1</forcedMissRadius>
+				<burstShotCount>1</burstShotCount>
+				<defaultCooldownTime>6</defaultCooldownTime>
+				<soundCast>Shot_HellsphereCannonGun</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>9</muzzleFlashScale>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+				</targetParams>
+			</li>
+		</verbs>
+	</ThingDef>
+
+</Defs>

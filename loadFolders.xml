@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<loadFolders>
+
+	<!-- Common holds all the XML. 1.6 and 1.7 only hold the shoulder turret assembly, built from 1.7\Source for both.
+	     Common/Mods/RimDark only loads with the RimDark framework: it swaps in the paintable sprites and masks.
+	     Common/Mods/CodexRimperialis only loads with Codex Rimperialis - Grimworld: plasma projectile art. -->
+
+	<v1.6>
+		<li>/</li>
+		<li>Common</li>
+		<li>1.6</li>
+		<li IfModActive="Phonicmas.RimDark.FrameworkCore">Common/Mods/RimDark</li>
+		<li IfModActive="Phonicmas.CodexRimperialis.Grimworld">Common/Mods/CodexRimperialis</li>
+	</v1.6>
+
+	<v1.7>
+		<li>/</li>
+		<li>Common</li>
+		<li>1.7</li>
+		<li IfModActive="Phonicmas.RimDark.FrameworkCore">Common/Mods/RimDark</li>
+		<li IfModActive="Phonicmas.CodexRimperialis.Grimworld">Common/Mods/CodexRimperialis</li>
+	</v1.7>
+
+</loadFolders>

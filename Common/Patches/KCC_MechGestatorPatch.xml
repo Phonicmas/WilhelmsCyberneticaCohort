@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!--__________ Mech Gestator Recipes __________-->
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="LargeMechGestator"]/recipes</xpath>
+		<value>
+			<li>KCC_Gestate_Thallax_Ordinator</li>
+			<li>KCC_Gestate_Thallax_Lancer</li>
+			<li>KCC_Gestate_Thallax_Fusileer</li>
+			<li>KCC_Gestate_Thallax_Devastator</li>
+			<li>KCC_Gestate_Ursarax</li>
+			<li>KCC_Gestate_Castellax_Bellator</li>
+			<li>KCC_Gestate_Castellax_Venator</li>
+			<li>KCC_Gestate_Castellax_Devastator</li>
+			<li>KCC_Gestate_Domitar</li>
+			<li>KCC_Gestate_Thanatar_Cavas</li>
+			<li>KCC_Gestate_Thanatar_Calix</li>
+		</value>
+	</Operation>
+
+</Patch>

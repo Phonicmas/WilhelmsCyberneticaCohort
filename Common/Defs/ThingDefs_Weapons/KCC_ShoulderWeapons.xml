@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!--__________ Shoulder Weapon Projectiles __________-->
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>KCC_Bullet_DarkfireLance</defName>
+		<label>darkfire bolt</label>
+		<graphicData>
+			<!-- Vanilla stand-in; Common/Mods/RimDark swaps in the framework's projectile art when it is loaded -->
+			<texPath>Things/Projectile/Bullet_Small</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bullet</damageDef>
+			<damageAmountBase>150</damageAmountBase>
+			<armorPenetrationBase>1.50</armorPenetrationBase>
+			<stoppingPower>2</stoppingPower>
+			<speed>110</speed>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>KCC_Bullet_RocketLauncherHood</defName>
+		<label>rocket</label>
+		<thingClass>Projectile_Explosive</thingClass>
+		<graphicData>
+			<!-- Vanilla stand-in; Common/Mods/RimDark swaps in the framework's projectile art when it is loaded -->
+			<texPath>Things/Projectile/Bullet_Small</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bomb</damageDef>
+			<damageAmountBase>50</damageAmountBase>
+			<armorPenetrationBase>0.10</armorPenetrationBase>
+			<speed>50</speed>
+			<explosionRadius>3.9</explosionRadius>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>KCC_Bullet_PlasmaBombard</defName>
+		<label>plasma shell</label>
+		<thingClass>Projectile_Explosive</thingClass>
+		<graphicData>
+			<!-- Vanilla stand-in; Common/Mods/CodexRimperialis swaps in real plasma art when that mod is loaded -->
+			<texPath>Things/Projectile/Charge_Small</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+			<drawSize>2</drawSize>
+		</graphicData>
+		<projectile>
+			<damageDef>Bomb</damageDef>
+			<damageAmountBase>75</damageAmountBase>
+			<armorPenetrationBase>1.00</armorPenetrationBase>
+			<stoppingPower>2</stoppingPower>
+			<speed>41</speed>
+			<explosionRadius>4.9</explosionRadius>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseBullet">
+		<defName>KCC_Bullet_HeavyLascannon</defName>
+		<label>lascannon beam</label>
+		<thingClass>Projectile_Explosive</thingClass>
+		<graphicData>
+			<!-- Vanilla stand-in; Common/Mods/RimDark swaps in the framework's projectile art when it is loaded -->
+			<texPath>Things/Projectile/Bullet_Small</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile>
+			<damageDef>Bomb</damageDef>
+			<damageAmountBase>175</damageAmountBase>
+			<armorPenetrationBase>1.00</armorPenetrationBase>
+			<stoppingPower>2</stoppingPower>
+			<speed>150</speed>
+			<explosionRadius>1.9</explosionRadius>
+		</projectile>
+	</ThingDef>
+
+</Defs>
